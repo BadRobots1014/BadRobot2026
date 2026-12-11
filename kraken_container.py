@@ -13,8 +13,8 @@ from pathplannerlib.auto import AutoBuilder
 from wpilib import SmartDashboard
 
 from commands.register_commands import register_commands
-from controllers.aux_controller import AuxController
-from controllers.main_controller import MainController
+from controllers.charlie_aux_controller import CharlieAuxController
+from controllers.charlie_main import CharlieMainController
 from controllers.test_controller import RobotTestController
 from robot_class import RobotClass
 
@@ -33,8 +33,8 @@ class KrakenRobotContainer:
         self.robot = RobotClass()
 
         # Use CommandGenericHID for controller compatibility
-        self.primary = MainController(self.robot)
-        self.auxiliary = AuxController(self.robot)
+        self.primary = CharlieMainController(self.robot)
+        self.auxiliary = CharlieAuxController(self.robot)
         self.test = RobotTestController(self.robot)
 
         self.primary.configure()

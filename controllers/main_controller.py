@@ -6,6 +6,7 @@ from commands.shimmy import Shimmy
 from commands.strafe import Strafe
 from controllers.controller import ControllerDefault
 from robot_class import RobotClass
+from routines.goto_and_shoot_shimmy import GotoAndShootShimmyRoutine
 
 
 class MainController(ControllerDefault):
@@ -13,7 +14,7 @@ class MainController(ControllerDefault):
         super().__init__(self.DRIVER_PORT, robot)
 
     def configure(self) -> None:
-        strafe_l = Strafe(
+        strafe_l = Strafe(  # noqa: F841
             self.robot.drive_wrapper,
             self.robot.shooter,
             self.robot.get_hub,
@@ -36,9 +37,17 @@ class MainController(ControllerDefault):
             )
         )
 
-        self.controller.create_button(
-            self.L1_BUTTON, "Strafe Left Around Tower"
-        ).whileTrue(strafe_l)
+        self.controller.create_button(self.L1_BUTTON, "cool shimmy").whileTrue(
+            GotoAndShootShimmyRoutine(
+                self.robot.shooter,
+                self.robot.kicker,
+                self.robot.conveyor,
+                self.robot.intake,
+                self.robot.drive_wrapper,
+                self.robot.get_hub,
+                self.robot.is_blue,
+            )
+        )
         self.controller.create_button(
             self.R1_BUTTON, "Strafe Right Around Tower"
         ).whileTrue(strafe_r)

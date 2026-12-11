@@ -4,7 +4,6 @@ from pathplannerlib.auto import NamedCommands
 from commands.extend_hopper import ExtendHopperCommand
 from commands.run_intake import RunIntakeCommand
 from robot_class import RobotClass
-from routines.auto_shoot_with_intake import AutoShootWithIntake
 from routines.shoot_when_ready import ShootWhenReady
 
 
@@ -33,7 +32,8 @@ def register_commands(robot: RobotClass) -> None:
             robot.shooter,
             robot.kicker,
             robot.conveyor,
-            3500,
+            robot.intake,
+            rpm=3500,
         ).withTimeout(3),
     )
 
@@ -44,8 +44,8 @@ def register_commands(robot: RobotClass) -> None:
                 robot.shooter,
                 robot.kicker,
                 robot.conveyor,
-                3500,
+                robot.intake,
+                rpm=3500,
             ),
-            AutoShootWithIntake(robot.intake),
         ).withTimeout(4),
     )

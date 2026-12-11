@@ -75,6 +75,6 @@ class GotoAndShootRoutine(SequentialCommandGroup):
                     hub,
                     blue_alliance,
                 ),
-                ShootWhenReady(_shooter, _kicker, _conveyor, rpm=None),
+                ShootWhenReady(_shooter, _kicker, _conveyor, _intake, rpm=None),
             ),
         )
