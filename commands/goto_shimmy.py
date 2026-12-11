@@ -11,14 +11,24 @@ from subsystems.shooter import ShooterSubsystem
 
 
 class GoToShimmy(ConditionalCommand):
-    def __init__(self, drive_wrapper: DriveWrapper, shooter: ShooterSubsystem, target_point: Callable[[], Translation2d], blue_alliance: bool):
+    def __init__(
+        self,
+        drive_wrapper: DriveWrapper,
+        shooter: ShooterSubsystem,
+        target_point: Callable[[], Translation2d],
+        blue_alliance: bool,
+    ):
         # Shooter does not need an add requirements.
         self.addRequirements(drive_wrapper.drivetrain)
         self.drive_wrapper = drive_wrapper
         self.target_point = target_point
         self.blue_alliance = blue_alliance
         self.shooter = shooter
-        super().__init__(Shimmy(drive_wrapper), GotoShootRadius(drive_wrapper, shooter, target_point, blue_alliance), self.check)
+        super().__init__(
+            Shimmy(drive_wrapper),
+            GotoShootRadius(drive_wrapper, shooter, target_point, blue_alliance),
+            self.check,
+        )
 
     def check(self) -> bool:
         bot_pos = self.drive_wrapper.drivetrain.get_state().pose
@@ -29,9 +39,7 @@ class GoToShimmy(ConditionalCommand):
 
         r_dist = math.hypot(x_dist, y_dist)
 
-        temp_theta = (
-            target_theta + math.pi if self.blue_alliance else target_theta
-        )
+        temp_theta = target_theta + math.pi if self.blue_alliance else target_theta
         ignore_pairs = []
 
         if abs(temp_theta) < 1.85:

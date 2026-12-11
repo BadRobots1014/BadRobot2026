@@ -51,7 +51,12 @@ class RobotTestController(ControllerDefault):
 
         # TODO: uncomment sysid after testing
         self.controller.create_button(self.OPTIONS_BUTTON, "shimmy goto").whileTrue(
-            GoToShimmy(self.robot.drive_wrapper, self.robot.shooter, self.robot.get_hub, self.robot.is_blue)
+            GoToShimmy(
+                self.robot.drive_wrapper,
+                self.robot.shooter,
+                self.robot.get_hub,
+                self.robot.is_blue,
+            )
         )
 
         self.robot.drive_wrapper.drivetrain.register_telemetry(
