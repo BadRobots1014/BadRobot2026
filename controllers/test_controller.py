@@ -19,8 +19,7 @@ class RobotTestController(ControllerDefault):
 
         self.controller.create_axis(
             self.R2_TRIGGER_AXIS, "shoot", self.AXIS_THRESHOLD_VALUE
-        ).whileTrue(RunShooterCommand(self.robot.shooter, desired_rpm
-        =3300))
+        ).whileTrue(RunShooterCommand(self.robot.shooter, desired_rpm=3300))
 
         self.controller.create_axis(
             self.L2_TRIGGER_AXIS, "extend hopper test", self.AXIS_THRESHOLD_VALUE
@@ -52,7 +51,12 @@ class RobotTestController(ControllerDefault):
 
         # TODO: uncomment sysid after testing
         self.controller.create_button(self.OPTIONS_BUTTON, "shimmy goto").whileTrue(
-            GoToShimmy(self.robot.drive_wrapper, self.robot.shooter, self.robot.get_hub, self.robot.is_blue)
+            GoToShimmy(
+                self.robot.drive_wrapper,
+                self.robot.shooter,
+                self.robot.get_hub,
+                self.robot.is_blue,
+            )
         )
 
         self.robot.drive_wrapper.drivetrain.register_telemetry(

@@ -2,7 +2,9 @@ import commands2
 
 import robot
 from subsystems.shooter import ShooterSubsystem
+
 DEFAULT_RPM = 3200
+
 
 class RunShooterCommand(commands2.Command):
     shooter: ShooterSubsystem
